@@ -1,0 +1,19 @@
+﻿<Project Sdk="Aspire.AppHost.Sdk/13.4.6">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>02bc0258-a074-4611-9702-ba17ff20fbd6</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.OpenApi" Version="1.6.29" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AIModelDemoApi\AIModelDemoApi.csproj" />
+  </ItemGroup>
+
+</Project>

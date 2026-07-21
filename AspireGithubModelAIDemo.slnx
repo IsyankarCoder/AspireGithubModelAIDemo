@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AIModelDemoApi/AIModelDemoApi.csproj" />
+  <Project Path="AspireGithubModelAIDemo.AppHost/AspireGithubModelAIDemo.AppHost.csproj" />
+  <Project Path="AspireGithubModelAIDemo.ServiceDefaults/AspireGithubModelAIDemo.ServiceDefaults.csproj" />
+</Solution>
