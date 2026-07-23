@@ -49,16 +49,26 @@ public class Program
             new(5, "Clean the car", DateOnly.FromDateTime(DateTime.Now.AddDays(2)))
         ];
 
-        var aiApi = app.MapGroup("/blog");
-        aiApi.MapGet("/{slut}", async (string slut, BlogService blogservice, BlogSummarize blogSummarize) =>
+        /*
+         var aiApi = app.MapGroup("/blog");
+aiApi.MapGet("/", async ([FromQuery] string? slut, BlogService blogservice, BlogSummarize blogSummarize) =>
+{
+    // /blog?slut=deneme şeklinde çağrılabilir
+});
+         */
+
+
+        var aiApi = app.MapGroup("/blog"); 
+        // /blog/deneme veya /blog?slut=deneme ikisi de çalışır
+        aiApi.MapGet("/{slut?}", async (string? slut, BlogService blogservice, BlogSummarize blogSummarize) =>
         {
             try
             {
-                var content = await blogservice.GetBlogContentAsync(slut);
+                var content = await blogservice.GetBlogContentAsync(slut!);
                 var category = await blogSummarize.SummarizeBlogAsync(content);
 
                 return Results.Ok(new BlogSummaryResponse(
-                    Slug: slut,
+                    Slug: slut!,
                     Content: content.Substring(0, 50),
                     Category: category
                 ));

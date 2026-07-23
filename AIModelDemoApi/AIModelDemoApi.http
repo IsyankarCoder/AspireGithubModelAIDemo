@@ -9,3 +9,7 @@ GET {{AIModelDemoApi_HostAddress}}/todos/1
 Accept: application/json
 
 ###
+
+GET {{AIModelDemoApi_HostAddress}}/blog/{slut}
+
+###
